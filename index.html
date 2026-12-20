@@ -187,12 +187,35 @@
             font-size: clamp(1.5rem, 6vw, 2.2rem);
         }
 
-        /* =====================================================================
-           [신규] 보안 공지사항 붕 뜨는 플로팅 배너 스타일 (쿠키 배너 방식)
-           ===================================================================== */
+        /* 직접 만든 흰색 코딩 경력 이미지 전용 프레임 */
+        .coding-img-card {
+            padding: 18px;
+            text-align: center;
+        }
+
+        .coding-list-img {
+            width: 100%;
+            max-width: 340px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 10px;
+            border: 2px solid var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.35);
+            background-color: #ffffff;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .coding-list-img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 28px rgba(255, 0, 127, 0.45);
+            border-color: var(--neon-pink);
+        }
+
+        /* 보안 공지사항 붕 뜨는 플로팅 배너 스타일 */
         #security-notice-banner {
             position: fixed;
-            bottom: -350px; /* 화면 아래에 숨겨둠 */
+            bottom: -350px;
             left: 50%;
             transform: translateX(-50%);
             width: calc(100% - 30px);
@@ -209,7 +232,7 @@
         }
 
         #security-notice-banner.show {
-            bottom: 24px; /* 위로 붕 떠오르는 위치 */
+            bottom: 24px;
             opacity: 1;
         }
 
@@ -482,6 +505,14 @@
                 </div>
             </div>
         </section>
+
+        <!-- [추가됨] 직접 만든 코딩 경력 이미지 섹션 -->
+        <section class="section">
+            <h2><i class="fa-solid fa-code"></i> <span data-i18n="sec_skills">Coding Experience</span></h2>
+            <div class="cyber-card coding-img-card">
+                <img src="coding-list.png" alt="프로그래밍 언어 경력" class="coding-list-img">
+            </div>
+        </section>
     </main>
 
     <!-- 로그인/회원가입 모달 -->
@@ -493,14 +524,14 @@
         </div>
     </div>
 
-    <!-- [신규] 보안 공지사항 붕 뜨는 팝업 창 -->
+    <!-- 보안 공지사항 붕 뜨는 팝업 창 -->
     <div id="security-notice-banner">
         <div class="notice-header">
             <div class="notice-badge">
                 <i class="fa-solid fa-triangle-exclamation fa-beat"></i>
                 <span>SYSTEM SECURITY NOTICE</span>
             </div>
-            <span class="notice-date">2026.11.16</span>
+            <span class="notice-date">2026.12.20</span>
         </div>
         <div class="notice-body">
             <p style="margin: 0 0 6px 0;" data-i18n="notice_intro">
@@ -582,6 +613,7 @@
                 sec_about: "About Me",
                 about_desc: "안녕하세요. 엘티투이 소유자 지우입니다..",
                 sec_pc: "My PC Setup",
+                sec_skills: "Coding Experience",
                 cookie_desc: "이 웹사이트는 방문자 카운터 및 원활한 서비스 이용을 위해 로컬 저장소(Cookie)를 활용합니다. 계속 이용하시겠습니까?",
                 btn_decline: "거부",
                 btn_accept: "허용",
@@ -606,6 +638,7 @@
                 sec_about: "About Me",
                 about_desc: "Hello! I'm Jiwoo, the owner of LTE2E.",
                 sec_pc: "My PC Setup",
+                sec_skills: "Coding Experience",
                 cookie_desc: "This website uses local storage (Cookies) for the visitor counter and smooth service. Do you agree?",
                 btn_decline: "Decline",
                 btn_accept: "Accept",
@@ -630,6 +663,7 @@
                 sec_about: "自己紹介 (About Me)",
                 about_desc: "こんにちは。LTE2Eのオーナー、ジウです。",
                 sec_pc: "PCスペック (My PC Setup)",
+                sec_skills: "コーディング経験 (Skills)",
                 cookie_desc: "このウェブサイトは訪問者カウンターおよび快適な利用のためローカルストレージ(Cookie)を使用します。同意しますか？",
                 btn_decline: "拒否",
                 btn_accept: "許可",
@@ -697,7 +731,6 @@
             if (pingText) pingText.textContent = randomPing + ' ms';
         }, 3000);
 
-        // 페이지 로드 시 보안 공지 배너가 붕 떠오르는 로직
         window.addEventListener('load', () => {
             setLanguage(currentLang);
             if (!isFirebaseConfigured) {
@@ -708,11 +741,10 @@
             if (noticeBanner) {
                 setTimeout(() => {
                     noticeBanner.classList.add('show');
-                }, 800); // 0.8초 뒤 아래에서 붕 떠오름
+                }, 800);
             }
         });
 
-        // 보안 공지 닫기 버튼 클릭 시 -> 쿠키 배너가 이어서 등장
         function closeSecurityNotice() {
             const noticeBanner = document.getElementById('security-notice-banner');
             if (noticeBanner) {
